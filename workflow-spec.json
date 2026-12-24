@@ -1,0 +1,31 @@
+{
+  "name": "零成本多模型协同 T2I→I2V 内容生成工作流",
+  "platform": "TRAE 轻量版（原扣子 Coze）· 新版工作流",
+  "projectUrl": "https://code-lite.trae.cn/p/7722802775117103146",
+  "input": {
+    "topic": "一只猫在公园玩球",
+    "style": "日系动漫",
+    "ratio": "16:9",
+    "shot_count": 1
+  },
+  "nodes": [
+    { "id": "start", "name": "开始", "role": "接收主题、风格、画幅、镜头数" },
+    { "id": "storyboard", "name": "分镜生成", "model": "glm-4.7-flash", "output": "JSON 分镜数组" },
+    { "id": "shot_loop", "name": "镜头循环", "children": [
+      { "name": "文生图", "model": "cogview-3-flash", "params": { "size": "1440x720" } },
+      { "name": "提交图生视频", "model": "cogvideox-flash", "endpoint": "POST /api/paas/v4/videos/generations" },
+      { "name": "异步轮询", "endpoint": "GET /api/paas/v4/async-result/{id}", "maxAttempts": 20, "intervalSec": 15 }
+    ]},
+    { "id": "summary", "name": "汇总结束", "output": ["video_url", "first_frame", "storyboard", "elapsed_sec"] }
+  ],
+  "resilience": {
+    "timeoutCircuitBreaker": "20 x 15s",
+    "retryOn": [429, "5xx"],
+    "envVar": "ZHIPU_API_KEY",
+    "envLoading": "absolute project path, platform env takes precedence"
+  },
+  "metrics": {
+    "endToEndSec": 102,
+    "marginalCostCNY": 0
+  }
+}

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>零成本多模型协同 T2I→I2V 工作流｜王语涵作品集</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<style>
+:root{
+  --accent1:#6096E6; --accent2:#58B6E5; --accent3:#56CA95;
+  --accent4:#FFBA55; --accent5:#F18870; --accent6:#EC5F74;
+  --ink:#0F1423; --muted:#5B6478; --line:#E3EAF4; --bg:#F6F9FE;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"微软雅黑","Microsoft YaHei",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.bar{height:8px;background:linear-gradient(90deg,var(--accent1),var(--accent2),var(--accent3),var(--accent4),var(--accent5),var(--accent6))}
+header{background:#fff;border-bottom:1px solid var(--line);padding:36px 0 30px}
+.kicker{display:inline-flex;align-items:center;gap:8px;color:var(--accent1);font-size:13px;letter-spacing:1px;font-weight:500}
+.kicker::before{content:"";width:18px;height:2px;background:var(--accent1)}
+h1{font-size:32px;line-height:1.35;margin:12px 0 10px;letter-spacing:.5px}
+.sub{color:var(--muted);font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.tag{font-size:12px;padding:5px 12px;border-radius:20px;background:#EDF4FE;color:#2E6CC4;border:1px solid #D6E6FC}
+.tag.g{background:#EAF8F2;color:#2C8A66;border-color:#CDEEE0}
+.tag.o{background:#FFF5E8;color:#B9781F;border-color:#FAE3C4}
+section{padding:40px 0}
+h2{font-size:20px;color:var(--accent1);display:flex;align-items:center;gap:10px;margin-bottom:18px}
+h2::before{content:"";width:10px;height:10px;background:var(--accent1);transform:rotate(45deg)}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center}
+.stat b{display:block;font-size:24px;color:var(--accent1);font-weight:600}
+.stat span{font-size:12px;color:var(--muted)}
+.flow{display:flex;align-items:stretch;gap:12px;flex-wrap:wrap}
+.node{flex:1;min-width:150px;background:#F8FBFF;border:1px solid #D6E6FC;border-radius:10px;padding:14px}
+.node .n{font-size:11px;color:var(--accent1);font-weight:600;letter-spacing:1px}
+.node h3{font-size:15px;margin:4px 0 6px}
+.node p{font-size:12px;color:var(--muted)}
+.arrow{align-self:center;color:var(--accent2);font-size:20px;font-weight:600}
+.media-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;align-items:start}
+video{width:100%;border-radius:10px;display:block;background:#0F1423;border:1px solid var(--line)}
+figure img{width:100%;border-radius:10px;display:block;border:1px solid var(--line)}
+figcaption{font-size:12px;color:var(--muted);margin-top:8px;text-align:center}
+.shot{width:100%;border:1px solid var(--line);border-radius:10px;display:block}
+ul{padding-left:20px}
+li{margin:8px 0;font-size:14px;color:#3A4357}
+li b{color:var(--ink)}
+code{font-family:Consolas,Monaco,monospace;background:#EEF3FB;color:#2E6CC4;padding:2px 6px;border-radius:4px;font-size:12.5px}
+.resume{background:#F8FBFF;border-left:3px solid var(--accent1);padding:16px 20px;border-radius:0 10px 10px 0;font-size:14px}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+a.btn{display:inline-block;text-decoration:none;background:var(--accent1);color:#fff;padding:10px 18px;border-radius:8px;font-size:13px}
+a.btn.ghost{background:#fff;color:var(--accent1);border:1px solid var(--accent1)}
+footer{background:#fff;border-top:1px solid var(--line);padding:24px 0;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:760px){.grid,.stats,.media-grid{grid-template-columns:1fr}h1{font-size:24px}.arrow{transform:rotate(90deg)}}
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<header>
+  <div class="wrap">
+    <div class="kicker">AIGC PROJECT · 2026</div>
+    <h1>零成本多模型协同 T2I→I2V 内容生成工作流</h1>
+    <p class="sub">TRAE 轻量版（原扣子 Coze）· 结构化分镜驱动的文生图 → 图生视频自动化编排</p>
+    <div class="meta">
+      <span class="tag">王语涵 · 吉林大学 2023级 广告学</span>
+      <span class="tag">TRAE 轻量版（原 Coze）</span>
+      <span class="tag g">智谱免费 Flash 模型族</span>
+      <span class="tag o">边际成本 ¥0</span>
+    </div>
+  </div>
+</header>
+
+<section class="wrap">
+  <div class="stats">
+    <div class="stat"><b>¥0</b><span>单条生成边际成本</span></div>
+    <div class="stat"><b>1.7 min</b><span>单条端到端耗时</span></div>
+    <div class="stat"><b>3</b><span>协同免费模型</span></div>
+    <div class="stat"><b>20×15s</b><span>异步轮询与超时熔断</span></div>
+  </div>
+
+  <h2>链路结构</h2>
+  <div class="card">
+    <div class="flow">
+      <div class="node"><div class="n">STEP 01</div><h3>结构化分镜</h3><p><code>glm-4.7-flash</code> 将主题/风格/画幅转为 JSON 分镜表</p></div>
+      <div class="arrow">→</div>
+      <div class="node"><div class="n">STEP 02</div><h3>文生图 T2I</h3><p><code>cogview-3-flash</code> 按分镜生成 1440×720 首帧图</p></div>
+      <div class="arrow">→</div>
+      <div class="node"><div class="n">STEP 03</div><h3>图生视频 I2V</h3><p><code>cogvideox-flash</code> 以首帧为输入生成视频</p></div>
+      <div class="arrow">→</div>
+      <div class="node"><div class="n">STEP 04</div><h3>异步状态机</h3><p>提交 task_id → 轮询 → 熔断 / 限流重试 → 输出 mp4</p></div>
+    </div>
+  </div>
+
+  <h2>工作流画布</h2>
+  <div class="card">
+    <figure>
+      <img class="shot" src="assets/workflow_canvas.png" alt="TRAE 轻量版工作流画布">
+      <figcaption>开始 → 分镜生成 → 镜头循环（生图 / 提交视频 / 状态轮询）→ 汇总结束</figcaption>
+    </figure>
+  </div>
+
+  <h2>生成效果</h2>
+  <div class="media-grid">
+    <div class="card">
+      <figure>
+        <video controls preload="metadata" poster="assets/video_cover.jpg" src="assets/workflow_output.mp4"></video>
+        <figcaption>工作流输出成片 · 首帧图 → 图生视频（cogvideox-flash）</figcaption>
+      </figure>
+    </div>
+    <div class="card">
+      <figure>
+        <img src="assets/first_frame.png" alt="文生图首帧">
+        <figcaption>T2I 首帧图 · 1440×720 · cogview-3-flash</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <h2>工程技术要点</h2>
+  <div class="grid">
+    <div class="card">
+      <h3 style="font-size:15px;color:var(--accent1);margin-bottom:8px">异步状态机与熔断</h3>
+      <ul><li>视频生成采用「提交 → 轮询」异步接口</li><li>20 次 × 15 秒上限，超时主动熔断</li><li>429 / 5xx 自动退避重试，避免失败</li></ul>
+    </div>
+    <div class="card">
+      <h3 style="font-size:15px;color:var(--accent1);margin-bottom:8px">密钥隔离与路径修复</h3>
+      <ul><li>API Key 仅存 <code>.env</code>，不入代码与日志</li><li>修复运行目录 <code>/tmp</code> 导致相对路径失效</li><li>改为按项目固定绝对路径加载</li></ul>
+    </div>
+    <div class="card">
+      <h3 style="font-size:15px;color:var(--accent1);margin-bottom:8px">可替换调用层</h3>
+      <ul><li>编排逻辑与供应商解耦</li><li>供应商差异收敛在 HTTP 适配层</li><li>可平滑迁移至更强模型供应商</li></ul>
+    </div>
+  </div>
+
+  <h2>简历项目描述</h2>
+  <div class="card">
+    <div class="resume">
+      <b>零成本多模型协同 T2I→I2V 工作流｜TRAE 轻量版（原扣子 Coze）</b><br>
+      基于新版工作流以自然语言生成代码与画布，设计「开始 → 分镜生成 → 逐镜循环（生图 / 提交视频 / 异步轮询）→ 汇总结束」链路；以结构化 JSON 分镜驱动批量生成，通过单个免费 API Key 编排三个模型，实现异步状态机、20 次 × 15 秒超时熔断与 429/5xx 限流重试；修复运行目录与 <code>.env</code> 加载路径不一致问题，实现密钥隔离。单条端到端约 1.7 分钟，边际成本 ¥0。
+    </div>
+    <div class="links">
+      <a class="btn" href="https://code-lite.trae.cn/p/7722802775117103146" target="_blank">TRAE 工作流项目</a>
+      <a class="btn ghost" href="README.md">查看项目说明</a>
+    </div>
+  </div>
+</section>
+
+<footer>王语涵 · 个人作品集 AIGC 项目展示 · 技术原型 / 实验验证</footer>
+</body>
+</html>
